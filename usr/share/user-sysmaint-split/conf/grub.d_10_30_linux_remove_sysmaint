@@ -22,7 +22,6 @@ set -o allexport
 
 make_boot_entry='true'
 
-## Scopes this entry's GRUB --id via 10_00_linux_dist (distinct id per boot mode).
 boot_mode_id='remove-sysmaint'
 
 if [ -e '/usr/share/kicksecure/marker' ]; then
