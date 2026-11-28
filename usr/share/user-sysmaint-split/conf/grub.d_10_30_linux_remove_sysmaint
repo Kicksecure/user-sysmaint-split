@@ -22,6 +22,8 @@ set -o allexport
 
 make_boot_entry='true'
 
+boot_mode_id='remove-sysmaint'
+
 if [ -e '/usr/share/kicksecure/marker' ]; then
    GRUB_DISTRIBUTOR="REMOVE user-sysmaint-split | enable unrestricted admin mode"
 elif [ -e '/usr/share/anon-ws-base-files/workstation' ]; then

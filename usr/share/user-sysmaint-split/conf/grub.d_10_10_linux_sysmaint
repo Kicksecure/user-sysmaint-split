@@ -25,6 +25,8 @@ make_boot_entry='true'
 : "${persistence_type:="PERSISTENT"}"
 : "${session_detail:="system maintenance tasks"}"
 
+boot_mode_id="${persistence_type,,}-sysmaint"
+
 grub_distributor_appendix="${persistence_type} Mode | SYSMAINT Session | ${session_detail}"
 GRUB_DISTRIBUTOR="${grub_distributor_appendix}"
 
