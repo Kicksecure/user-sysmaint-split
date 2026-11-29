@@ -11,7 +11,8 @@ set -o pipefail
 
 printf "%s\n" "$0: INFO: START" >&2
 
-source /usr/libexec/helper-scripts/light_sleep.bsh
+# shellcheck source=../../../../helper-scripts/usr/libexec/helper-scripts/light_sleep.bsh
+source "${HELPER_SCRIPTS_PATH:-}"/usr/libexec/helper-scripts/light_sleep.bsh
 
 error_handler() {
    local last_exit_code="$?"
@@ -43,13 +44,6 @@ exit_handler() {
 trap exit_handler EXIT
 
 user_sysmaint_split_config_dir='/etc/user-sysmaint-split.conf.d'
-
-kernel_cmdline=''
-if [ -f /proc/cmdline ]; then
-  kernel_cmdline="$(cat -- /proc/cmdline)"
-elif [ -f /proc/1/cmdline ]; then
-  kernel_cmdline="$(cat -- /proc/1/cmdline)"
-fi
 
 ## greetd is the only supported Wayland greeter, use it if it exists
 if [ -f /usr/lib/systemd/system/greetd.service ]; then
@@ -300,7 +294,7 @@ handle_boot() {
       exit 1
    fi
 
-   if ! [[ "${kernel_cmdline}" =~ 'boot-role=sysmaint' ]]; then
+   if [ "$(get-kernel-param 'boot-role')" != 'sysmaint' ]; then
       printf "%s\n" "INFO: USER Session boot detected." >&2
       printf "%s\n" "INFO: (kernel parameter 'boot-role=sysmaint' is not present, ok.)" >&2
       restore_pre_sysmaint_autologin_config
